@@ -1,3 +1,4 @@
 build/
 spsc
 .DS_Store
+*.trace

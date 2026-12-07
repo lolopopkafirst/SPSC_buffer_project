@@ -18,5 +18,5 @@ FetchContent_Declare(
 set(BENCHMARK_ENABLE_TESTING OFF CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(benchmark)
 
-add_executable(spsc_bench bench/spsc_bench.cpp)
+add_executable(spsc_bench bench/spsc_bench.cpp bench/BM_Throughput.cpp)
 target_link_libraries(spsc_bench PRIVATE spsc_buffer benchmark::benchmark_main)
