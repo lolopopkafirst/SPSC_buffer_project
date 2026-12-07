@@ -1,0 +1,13 @@
+# 0. to run benchmark 
+./build/spsc_bench --benchmark_repetitions=100 \
+                   --benchmark_report_aggregates_only=true \
+                   --benchmark_min_warmup_time=0.5
+
+# 1. Configure (only the first time, or after changing CMakeLists.txt)
+cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+
+# 2. Compile
+cmake --build build -j
+
+# 3. Run
+./build/spsc_bench

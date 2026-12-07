@@ -1,1 +1,2 @@
-first
+commit | what improved | time | CPU time | items/s
+bdfec3f | first measure only ints | 4.11 | 4.11 | 243.185M/s
