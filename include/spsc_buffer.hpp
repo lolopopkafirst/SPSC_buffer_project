@@ -14,7 +14,8 @@ class SPSC_buffer{
         explicit SPSC_buffer(std::size_t capacity) : data(capacity + 1) {};
 
         [[nodiscard("see if put was sucessuful")]] bool put(int i) noexcept;
-        [[nodiscard("use the value of pop")]] std::optional<int> pop() noexcept;
+        [[nodiscard("use the value of pop")]] std::optional<int> pop() noexcept;\
+        void print();
 
 };
 
