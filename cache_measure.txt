@@ -1,0 +1,5 @@
+commit | ...
+
+105560 | Process	# Samples	Total INST_LDST	Total L1D_CACHE_MISS_ST	Total L1D_CACHE_MISS_LD	Total Cycles	
+         spsc_bench (10557)	8.574	3.863.756.159	96.162.546	1.073.794.043	32.211.866.002	
+so miss rate around 70% -> need to optimize that 

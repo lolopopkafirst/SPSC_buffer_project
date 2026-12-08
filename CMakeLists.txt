@@ -3,10 +3,11 @@ project(SPSC_buffer_project LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-add_library(spsc_buffer src/spsc_buffer.cpp)
+add_library(spsc_buffer INTERFACE)
 
-target_include_directories(spsc_buffer PUBLIC
+target_include_directories(spsc_buffer INTERFACE
     ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
 include(FetchContent)
@@ -20,3 +21,4 @@ FetchContent_MakeAvailable(benchmark)
 
 add_executable(spsc_bench bench/spsc_bench.cpp bench/BM_Throughput.cpp)
 target_link_libraries(spsc_bench PRIVATE spsc_buffer benchmark::benchmark_main)
+target_compile_options(spsc_bench PRIVATE -Wall -Wextra -Wpedantic)

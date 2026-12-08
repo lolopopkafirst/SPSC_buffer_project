@@ -1,8 +1,10 @@
+#pragma once
 #include <cstddef>
 #include <atomic>
 #include <vector>
 #include <optional>
-#include <iostream>
+
+
 
 
 class SPSC_buffer{
@@ -12,44 +14,44 @@ class SPSC_buffer{
         std::atomic<std::size_t> tail{0};
 
     public:
-        explicit SPSC_buffer(std::size_t capacity) : data(capacity + 1) {};
+        explicit SPSC_buffer(std::size_t capacity) : data(capacity + 1) {}
 
-        [[nodiscard("see if put was sucessuful")]] bool put(int i) noexcept;
-        [[nodiscard("use the value of pop")]] std::optional<int> pop() noexcept;\
-        void print();
+        [[nodiscard("see if put was sucсesuful")]] bool put(int i) noexcept;
+        [[nodiscard("use the value of pop")]] std::optional<int> pop() noexcept;
+        // void print();
 
 };
 
-inline bool SPSC_buffer::put (int val) noexcept{ 
-    auto curr = SPSC_buffer::head.load();
-    auto curr_next = (curr + 1) % SPSC_buffer::data.size();
+inline bool SPSC_buffer::put (int val) noexcept{
+    auto curr = head.load();
+    auto curr_next = (curr + 1) % data.size();
     if(curr_next == tail.load()){ 
         return false; 
     }
-    SPSC_buffer::data[head.load()] = val;
-    SPSC_buffer::head.store(curr_next);
+    data[head.load()] = val;
+    head.store(curr_next);
     return true;
 } 
 
 inline std::optional<int> SPSC_buffer::pop() noexcept{
-    auto to_delete = SPSC_buffer::tail.load();
-    if(to_delete == SPSC_buffer::head.load()){
+    auto to_delete = tail.load();
+    if(to_delete == head.load()){
         return std::nullopt;
     }
-    std::optional<int> res = std::make_optional<int>(SPSC_buffer::data[to_delete]);
-    SPSC_buffer::tail.store((to_delete + 1) % SPSC_buffer::data.size());
+    std::optional<int> res = std::make_optional<int>(data[to_delete]);
+    tail.store((to_delete + 1) % data.size());
     return res;
 }
 
-inline void SPSC_buffer::print(){
-    std::cout << "head at: " << SPSC_buffer::head.load() << "\n";
-    std::cout << "tail at: " << SPSC_buffer::tail.load() << "\n";
-    std::cout << '[';
-            for(auto start = data.begin() ; start != data.end() ; start++){
-                std::cout << *start<< ", ";
-            }
-            std::cout << "]\n";
-}
+// inline void SPSC_buffer::print(){
+//     std::cout << "head at: " << SPSC_buffer::head.load() << "\n";
+//     std::cout << "tail at: " << SPSC_buffer::tail.load() << "\n";
+//     std::cout << '[';
+//             for(auto start = data.begin() ; start != data.end() ; start++){
+//                 std::cout << *start<< ", ";
+//             }
+//             std::cout << "]\n";
+// }
 
 
 

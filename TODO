@@ -1,0 +1,25 @@
+## 2. Cleanup
+- [ ] clean up header and CMake
+- [ ] remove junk files
+- [ ] one results file
+
+## 3. Optimizations (each: commit → measure speed + cache)
+- [ ] separate head/tail into their own cache lines
+- [ ] cache the other thread's index
+- [ ] memory ordering
+- [ ] remove modulo
+
+## 4. Correctness
+- [ ] stress test
+- [ ] ThreadSanitizer
+
+## 5. Comparison
+- [ ] mutex-based queue as baseline
+
+## 6. Presentation (intermediate)
+- [ ] results table + graphs
+- [ ] slides
+
+## Later
+- [ ] template<typename T>
+- [ ] experiments (64 vs 128 alignment, P/E cores, element size, batching, LTO)
