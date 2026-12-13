@@ -25,9 +25,9 @@ template <typename T>
 bool PaddedQueue<T>::try_push(const T& val) {
     auto curr = push_point.load();
     auto curr_next = (curr + 1) % data.size();
-        // if(curr_next == pop_point.load()){ 
-        //     return false; 
-        // }
+        if(curr_next == pop_point.load()){ 
+            return false; 
+        }
     data[curr] = val;
     push_point.store(curr_next);
     return true;

@@ -6,6 +6,9 @@
 #   runs    separate process runs (thread placement changes between runs on macOS)
 #   filter  --benchmark_filter regex
 #
+# Variants run in random interleaved order: without it the first-registered
+# variant was up to ~30% faster in an A/A test (results.md, 2026-12-10).
+#
 # Output: results/csv/<timestamp>_<label>_run<N>.csv and a summary on stdout.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -29,6 +32,7 @@ for r in $(seq 1 "$runs"); do
     ./build/spsc_bench \
         --benchmark_filter="$filter" \
         --benchmark_repetitions=10 \
+        --benchmark_enable_random_interleaving=true \
         --benchmark_report_aggregates_only=true \
         --benchmark_min_warmup_time=0.5 \
         --benchmark_out="${prefix}_run${r}.csv" \
@@ -60,7 +64,7 @@ for r in range(1, runs + 1):
             cvs.setdefault(base, []).append(float(row["items_per_second"]) * 100)
 
 print(f"label: {label}   commit: {commit}   runs: {runs}   csv: {prefix}_run*.csv")
-print(f"{'benchmark':40} {'median per run (M items/s)':34} {'range':>15} {'max cv':>7}")
+print(f"{'benchmark':52} {'median per run (M items/s)':34} {'range':>15} {'max cv':>7}")
 for base, vals in medians.items():
     ips = [v[0] for v in vals]
     per_run = "  ".join(f"{x:7.1f}" for x in ips)
@@ -69,5 +73,5 @@ for base, vals in medians.items():
     extra = ""
     if vals[0][1] is not None:
         extra = "   ns: " + "  ".join(f"{v[1]:.2f}" for v in vals)
-    print(f"{base:40} {per_run:34} {rng:>15} {cv:>7}{extra}")
+    print(f"{base:52} {per_run:34} {rng:>15} {cv:>7}{extra}")
 EOF
