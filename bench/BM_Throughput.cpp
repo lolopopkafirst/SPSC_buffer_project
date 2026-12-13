@@ -1,34 +1,54 @@
 #include <benchmark/benchmark.h>
+
 #include <thread>
-#include "spsc_buffer.hpp"
+
+#include "spsc/baseline.hpp"
+#include "spsc/padded.hpp"
+#include "spsc/cached.hpp"
+#include "spsc/padded_order.hpp"
+#include "spsc/padded_64.hpp"
+
+// Two-thread throughput: the main thread produces N ints, a second thread consumes them.
+// One benchmark iteration = N items through the queue. The queue is a template parameter so
+// all variants run in the same process under the same conditions.
+template <typename Queue>
 static void BM_Throughput(benchmark::State& state) {
-    const std::size_t capacity = state.range(0);   // размер буфера из ->Arg(...)
-    constexpr int N = 1'000'000;                     // сколько элементов передаём за итерацию
+    const auto capacity = static_cast<std::size_t>(state.range(0));
+    constexpr int N = 1'000'000;
 
     for (auto _ : state) {
-        SPSC_buffer q(capacity);
+        Queue q(capacity);
 
-        // consumer: второй поток, забирает N элементов
+        // consumer: second thread, pops N items
         std::thread consumer([&q] {
             int received = 0;
+            int out = 0;
             while (received < N) {
-                if (auto v = q.pop()) {
-                    benchmark::DoNotOptimize(*v);
+                if (q.try_pop(out)) {
+                    benchmark::DoNotOptimize(out);
                     ++received;
                 }
             }
         });
 
-        // producer: главный поток, кладёт N элементов
-        for (int i = 0; i < N; ) {
-            if (q.put(i)) ++i;      // буфер полон → put вернёт false → пробуем снова
+        // producer: main thread, pushes N items; full -> retry
+        for (int i = 0; i < N;) {
+            if (q.try_push(i)) ++i;
         }
 
-        consumer.join();            // ждём, пока consumer заберёт всё
+        consumer.join();
     }
     state.SetItemsProcessed(state.iterations() * N);
 }
-BENCHMARK(BM_Throughput)
-    ->Arg(64)->Arg(1024)->Arg(65536)   // разные размеры буфера
-    ->UseRealTime()                     // мерить реальное время, а не CPU главного потока
-    ->Unit(benchmark::kMillisecond);
+
+#define SPSC_THROUGHPUT(Queue)                    \
+    BENCHMARK_TEMPLATE(BM_Throughput, Queue)      \
+        ->Arg(64)->Arg(256)->Arg(1024)->Arg(4096) \
+        ->UseRealTime()                           \
+        ->Unit(benchmark::kMillisecond)
+
+SPSC_THROUGHPUT(BaselineQueue<int>);
+SPSC_THROUGHPUT(PaddedQueue<int>);
+SPSC_THROUGHPUT(Padded_64_Queue<int>);
+SPSC_THROUGHPUT(Padded_Order_Queue<int>);
+SPSC_THROUGHPUT(CachedQueue<int>);

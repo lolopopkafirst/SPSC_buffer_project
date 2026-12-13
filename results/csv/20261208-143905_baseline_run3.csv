@@ -1,0 +1,8 @@
+2026-12-08T14:40:25+01:00
+Running ./build/spsc_bench
+Run on (12 X 24 MHz CPU s)
+CPU Caches:
+  L1 Data 64 KiB
+  L1 Instruction 128 KiB
+  L2 Unified 4096 KiB (x12)
+Load Average: 3.31, 3.34, 3.43

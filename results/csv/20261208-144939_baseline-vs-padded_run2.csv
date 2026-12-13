@@ -1,0 +1,49 @@
+2026-12-08T14:52:59+01:00
+Running ./build/spsc_bench
+Run on (12 X 24 MHz CPU s)
+CPU Caches:
+  L1 Data 64 KiB
+  L1 Instruction 128 KiB
+  L2 Unified 4096 KiB (x12)
+Load Average: 3.65, 3.47, 3.51
+name,iterations,real_time,cpu_time,time_unit,bytes_per_second,items_per_second,label,error_occurred,error_message
+"BM_PutPop_SingleThread<BaselineQueue<int>>_mean",10,2.92236,2.92151,ns,,3.42305e+08,,,
+"BM_PutPop_SingleThread<BaselineQueue<int>>_median",10,2.91488,2.91414,ns,,3.43155e+08,,,
+"BM_PutPop_SingleThread<BaselineQueue<int>>_stddev",10,0.0213466,0.0213106,ns,,2.4674e+06,,,
+"BM_PutPop_SingleThread<BaselineQueue<int>>_cv",10,0.00730458,0.00729439,,,0.0072082,,,
+"BM_PutPop_SingleThread<PaddedQueue<int>>_mean",10,2.90743,2.90692,ns,,3.44008e+08,,,
+"BM_PutPop_SingleThread<PaddedQueue<int>>_median",10,2.90657,2.90635,ns,,3.44074e+08,,,
+"BM_PutPop_SingleThread<PaddedQueue<int>>_stddev",10,0.0052142,0.00486568,ns,,575496,,,
+"BM_PutPop_SingleThread<PaddedQueue<int>>_cv",10,0.0017934,0.00167383,,,0.00167292,,,
+"BM_Throughput<BaselineQueue<int>>/64/real_time_mean",10,51.2419,51.1261,ms,,1.96826e+07,,,
+"BM_Throughput<BaselineQueue<int>>/64/real_time_median",10,52.0041,51.9562,ms,,1.92326e+07,,,
+"BM_Throughput<BaselineQueue<int>>/64/real_time_stddev",10,4.92031,4.84063,ms,,1.94196e+06,,,
+"BM_Throughput<BaselineQueue<int>>/64/real_time_cv",10,0.0960213,0.0946802,,,0.0986638,,,
+"BM_Throughput<BaselineQueue<int>>/256/real_time_mean",10,45.3732,45.3593,ms,,2.2116e+07,,,
+"BM_Throughput<BaselineQueue<int>>/256/real_time_median",10,45.0594,45.0532,ms,,2.21952e+07,,,
+"BM_Throughput<BaselineQueue<int>>/256/real_time_stddev",10,2.81304,2.81106,ms,,1.3748e+06,,,
+"BM_Throughput<BaselineQueue<int>>/256/real_time_cv",10,0.0619978,0.0619731,,,0.062163,,,
+"BM_Throughput<BaselineQueue<int>>/1024/real_time_mean",10,42.168,42.108,ms,,2.38723e+07,,,
+"BM_Throughput<BaselineQueue<int>>/1024/real_time_median",10,41.8921,41.8651,ms,,2.38982e+07,,,
+"BM_Throughput<BaselineQueue<int>>/1024/real_time_stddev",10,3.66421,3.67347,ms,,2.02031e+06,,,
+"BM_Throughput<BaselineQueue<int>>/1024/real_time_cv",10,0.0868953,0.0872391,,,0.08463,,,
+"BM_Throughput<BaselineQueue<int>>/4096/real_time_mean",10,36.6741,36.6312,ms,,2.73336e+07,,,
+"BM_Throughput<BaselineQueue<int>>/4096/real_time_median",10,36.5694,36.5603,ms,,2.73608e+07,,,
+"BM_Throughput<BaselineQueue<int>>/4096/real_time_stddev",10,1.91167,1.88149,ms,,1.41603e+06,,,
+"BM_Throughput<BaselineQueue<int>>/4096/real_time_cv",10,0.0521258,0.0513631,,,0.0518056,,,
+"BM_Throughput<PaddedQueue<int>>/64/real_time_mean",10,56.1995,56.188,ms,,1.78077e+07,,,
+"BM_Throughput<PaddedQueue<int>>/64/real_time_median",10,55.7178,55.7019,ms,,1.79476e+07,,,
+"BM_Throughput<PaddedQueue<int>>/64/real_time_stddev",10,1.6686,1.66626,ms,,520989,,,
+"BM_Throughput<PaddedQueue<int>>/64/real_time_cv",10,0.0296906,0.0296552,,,0.0292564,,,
+"BM_Throughput<PaddedQueue<int>>/256/real_time_mean",10,58.0005,57.89,ms,,1.72803e+07,,,
+"BM_Throughput<PaddedQueue<int>>/256/real_time_median",10,57.1464,57.1202,ms,,1.74992e+07,,,
+"BM_Throughput<PaddedQueue<int>>/256/real_time_stddev",10,2.99773,2.81949,ms,,839839,,,
+"BM_Throughput<PaddedQueue<int>>/256/real_time_cv",10,0.0516846,0.0487042,,,0.0486011,,,
+"BM_Throughput<PaddedQueue<int>>/1024/real_time_mean",10,58.3255,58.1031,ms,,1.71665e+07,,,
+"BM_Throughput<PaddedQueue<int>>/1024/real_time_median",10,58.3227,57.8935,ms,,1.71463e+07,,,
+"BM_Throughput<PaddedQueue<int>>/1024/real_time_stddev",10,2.19835,2.1243,ms,,628961,,,
+"BM_Throughput<PaddedQueue<int>>/1024/real_time_cv",10,0.037691,0.0365608,,,0.0366389,,,
+"BM_Throughput<PaddedQueue<int>>/4096/real_time_mean",10,55.5149,55.507,ms,,1.8014e+07,,,
+"BM_Throughput<PaddedQueue<int>>/4096/real_time_median",10,55.5511,55.542,ms,,1.80015e+07,,,
+"BM_Throughput<PaddedQueue<int>>/4096/real_time_stddev",10,0.390438,0.389329,ms,,127410,,,
+"BM_Throughput<PaddedQueue<int>>/4096/real_time_cv",10,0.00703304,0.00701405,,,0.00707284,,,

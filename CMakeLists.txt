@@ -22,3 +22,18 @@ FetchContent_MakeAvailable(benchmark)
 add_executable(spsc_bench bench/spsc_bench.cpp bench/BM_Throughput.cpp)
 target_link_libraries(spsc_bench PRIVATE spsc_buffer benchmark::benchmark_main)
 target_compile_options(spsc_bench PRIVATE -Wall -Wextra -Wpedantic)
+add_executable(spsc_simple tests/simple.cpp)
+target_link_libraries(spsc_simple PRIVATE spsc_buffer)
+
+# Fixed-work executables for Instruments CPU Counters (no arguments needed).
+# Each entry is <target suffix>:<queue class>.
+foreach(entry baseline:BaselineQueue padded:PaddedQueue padded_64:Padded_64_Queue
+              padded_order:Padded_Order_Queue cached:CachedQueue)
+    string(REPLACE ":" ";" parts ${entry})
+    list(GET parts 0 name)
+    list(GET parts 1 queue)
+    add_executable(spsc_counters_${name} bench/cache_probe.cpp)
+    target_link_libraries(spsc_counters_${name} PRIVATE spsc_buffer)
+    target_compile_definitions(spsc_counters_${name} PRIVATE SPSC_QUEUE=${queue})
+    target_compile_options(spsc_counters_${name} PRIVATE -Wall -Wextra -Wpedantic)
+endforeach()

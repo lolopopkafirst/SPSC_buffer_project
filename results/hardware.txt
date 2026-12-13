@@ -1,0 +1,12 @@
+Apple M4 Pro
+hw.perflevel0.physicalcpu: 8
+hw.perflevel1.physicalcpu: 4
+hw.perflevel0.cpusperl2: 4
+hw.perflevel0.l2cachesize: 16777216
+hw.perflevel0.l1dcachesize: 131072
+hw.cachelinesize: 128
+hw.memsize: 25769803776
+ProductName:		macOS
+ProductVersion:		15.7.3
+BuildVersion:		24G419
+Apple clang version 17.0.0 (clang-1700.0.13.3)

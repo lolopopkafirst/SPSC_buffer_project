@@ -1,0 +1,29 @@
+2026-12-08T14:39:07+01:00
+Running ./build/spsc_bench
+Run on (12 X 24 MHz CPU s)
+CPU Caches:
+  L1 Data 64 KiB
+  L1 Instruction 128 KiB
+  L2 Unified 4096 KiB (x12)
+Load Average: 2.94, 3.25, 3.41
+name,iterations,real_time,cpu_time,time_unit,bytes_per_second,items_per_second,label,error_occurred,error_message
+"BM_PutPop_SingleThread_mean",10,2.92728,2.92576,ns,,3.41807e+08,,,
+"BM_PutPop_SingleThread_median",10,2.91889,2.91845,ns,,3.42649e+08,,,
+"BM_PutPop_SingleThread_stddev",10,0.0220393,0.0205044,ns,,2.38303e+06,,,
+"BM_PutPop_SingleThread_cv",10,0.00752896,0.00700825,,,0.00697187,,,
+"BM_Throughput/64/real_time_mean",10,42.8704,42.8109,ms,,2.36935e+07,,,
+"BM_Throughput/64/real_time_median",10,45.1523,45.0879,ms,,2.21474e+07,,,
+"BM_Throughput/64/real_time_stddev",10,5.40751,5.3926,ms,,3.25119e+06,,,
+"BM_Throughput/64/real_time_cv",10,0.126136,0.125963,,,0.137219,,,
+"BM_Throughput/256/real_time_mean",10,28.9416,28.8764,ms,,3.51125e+07,,,
+"BM_Throughput/256/real_time_median",10,28.8476,28.81,ms,,3.46879e+07,,,
+"BM_Throughput/256/real_time_stddev",10,3.92248,3.85578,ms,,4.6392e+06,,,
+"BM_Throughput/256/real_time_cv",10,0.135531,0.133527,,,0.132124,,,
+"BM_Throughput/1024/real_time_mean",10,20.913,20.771,ms,,4.81372e+07,,,
+"BM_Throughput/1024/real_time_median",10,20.8265,20.7702,ms,,4.80164e+07,,,
+"BM_Throughput/1024/real_time_stddev",10,1.79777,1.6708,ms,,4.14966e+06,,,
+"BM_Throughput/1024/real_time_cv",10,0.0859643,0.0804389,,,0.0862048,,,
+"BM_Throughput/4096/real_time_mean",10,18.3116,18.2544,ms,,5.51678e+07,,,
+"BM_Throughput/4096/real_time_median",10,17.8546,17.8208,ms,,5.60144e+07,,,
+"BM_Throughput/4096/real_time_stddev",10,2.04733,1.99048,ms,,5.56854e+06,,,
+"BM_Throughput/4096/real_time_cv",10,0.111805,0.109041,,,0.100938,,,
