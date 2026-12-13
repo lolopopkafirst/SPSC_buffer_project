@@ -1,25 +1,25 @@
-## 2. Cleanup
-- [ ] clean up header and CMake
-- [ ] remove junk files
-- [ ] one results file
-
-## 3. Optimizations (each: commit → measure speed + cache)
-- [ ] separate head/tail into their own cache lines
-- [ ] cache the other thread's index
-- [ ] memory ordering
-- [ ] remove modulo
-
-## 4. Correctness
-- [ ] stress test
-- [ ] ThreadSanitizer
-
-## 5. Comparison
-- [ ] mutex-based queue as baseline
-
-## 6. Presentation (intermediate)
-- [ ] results table + graphs
+## Before the intermediate presentation (2026-12-15)
+- [x] clean up headers, CMake, junk files
+- [x] one results file (results/results.md)
+- [x] separate head/tail into their own cache lines (padded, padded_64)
+- [x] cache the other thread's index (cached)
+- [x] memory ordering (padded_order, cached)
+- [x] stress test + ThreadSanitizer (tests/stress.cpp)
+- [x] results table + throughput plot
+- [ ] Instruments counters: padded_order, cached (2 recordings each)
+- [ ] checksum in BM_Throughput (SkipWithError on lost items)
 - [ ] slides
 
-## Later
-- [ ] template<typename T>
-- [ ] experiments (64 vs 128 alignment, P/E cores, element size, batching, LTO)
+## After
+- [ ] empty() / full() API
+- [ ] remove modulo
+- [ ] optimized.hpp: padding + cached indices + batching + tuned ordering
+- [ ] why cached drops at capacity 4096
+- [ ] hardware ceiling: cache-line ping-pong between cores
+- [ ] latency benchmark (p50 / p99 / p99.9)
+- [ ] batching 1 / 4 / 16 / 64
+- [ ] message size 8 / 64 / 256 / 1024 B
+- [ ] thread placement via QoS (P/E cores, clusters)
+- [ ] Boost.Lockfree spsc_queue comparison
+- [ ] ASan / UBSan, edge-case tests
+- [ ] report

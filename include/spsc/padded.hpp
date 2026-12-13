@@ -2,15 +2,13 @@
 #include <cstddef>
 #include <atomic>
 #include <vector>
-#include <iostream>
-#include <new>
 
 template <typename T>
 class PaddedQueue{
     private:
         std::vector<T> data;
-        alignas(128) std::atomic<std::size_t> push_point{0}; // push thread (producer) toadd alignas of cache line // only true sharing
-        alignas(128) std::atomic<std::size_t> pop_point{0}; //  pop thread (consumer), allignas -> false sharing
+        alignas(128) std::atomic<std::size_t> push_point{0}; // written by producer, read by consumer
+        alignas(128) std::atomic<std::size_t> pop_point{0};  // written by consumer, read by producer
 
 
     public:
@@ -25,9 +23,9 @@ template <typename T>
 bool PaddedQueue<T>::try_push(const T& val) {
     auto curr = push_point.load();
     auto curr_next = (curr + 1) % data.size();
-        if(curr_next == pop_point.load()){ 
-            return false; 
-        }
+    if(curr_next == pop_point.load()){ 
+        return false; 
+    }
     data[curr] = val;
     push_point.store(curr_next);
     return true;

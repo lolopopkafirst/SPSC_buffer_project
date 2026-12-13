@@ -1,26 +1,17 @@
-
-//added memory order + cache 
-
-//todo add caceh to #pragma once
-
-
-//todo get rid of %
-
 #pragma once
 #include <cstddef>
 #include <atomic>
 #include <vector>
-#include <new>
 
 template <typename T>
 class CachedQueue{
     private:
         std::vector<T> data;
-        alignas(128) std::size_t cached_push_point{0};
-        alignas(128) std::atomic<std::size_t> push_point{0}; // push thread (producer) toadd alignas of cache line | 64byte cacheline? 
+        alignas(128) std::size_t cached_push_point{0}; // consumer-only copy of push_point
+        alignas(128) std::atomic<std::size_t> push_point{0}; // written by producer, read by consumer
         
-        alignas(128) std::size_t cached_pop_point{0};
-        alignas(128) std::atomic<std::size_t> pop_point{0}; //  pop thread (consumer), allignas -> false sharing
+        alignas(128) std::size_t cached_pop_point{0};  // producer-only copy of pop_point
+        alignas(128) std::atomic<std::size_t> pop_point{0};  // written by consumer, read by producer
 
     public:
         explicit CachedQueue(std::size_t capacity) : data(capacity + 1) {}
@@ -37,7 +28,7 @@ bool CachedQueue<T>::try_push(const T& val) {
     if(curr_next == cached_pop_point){ 
         cached_pop_point = pop_point.load(std::memory_order_acquire);
         if(curr_next == cached_pop_point){
-                 return false; 
+            return false;
         }
     }
     data[curr] = val;

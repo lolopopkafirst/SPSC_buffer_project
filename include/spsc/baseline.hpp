@@ -7,8 +7,8 @@ template <typename T>
 class BaselineQueue{
     private:
         std::vector<T> data;
-        std::atomic<std::size_t> push_point{0}; // push thread (producer) toadd alignas of cache line 
-        std::atomic<std::size_t> pop_point{0}; //  pop thread (consumer), allignas -> false sharing
+        std::atomic<std::size_t> push_point{0}; // written by producer, read by consumer
+        std::atomic<std::size_t> pop_point{0};  // written by consumer, read by producer
 
 
     public:

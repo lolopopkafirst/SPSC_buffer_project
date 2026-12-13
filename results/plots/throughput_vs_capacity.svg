@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" width="720" height="440" font-family="-apple-system, Helvetica, Arial, sans-serif">
+<rect width="720" height="440" fill="#ffffff"/>
+<text x="64" y="24" font-size="16" font-weight="600" fill="#191919">SPSC throughput vs capacity (2 threads, int payload)</text>
+<text x="64" y="42" font-size="11.5" fill="#666666">Line: median of 5 process runs (each = median of 10 reps, random interleaving). Band: min–max across runs.</text>
+<text x="64" y="57" font-size="11.5" fill="#666666">Apple M4 Pro, macOS 15, AppleClang 17 -O3, no thread pinning.</text>
+<line x1="64" x2="696" y1="384.0" y2="384.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="56" y="388.0" font-size="11" fill="#666666" text-anchor="end">0</text>
+<line x1="64" x2="696" y1="328.0" y2="328.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="56" y="332.0" font-size="11" fill="#666666" text-anchor="end">50</text>
+<line x1="64" x2="696" y1="272.0" y2="272.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="56" y="276.0" font-size="11" fill="#666666" text-anchor="end">100</text>
+<line x1="64" x2="696" y1="216.0" y2="216.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="56" y="220.0" font-size="11" fill="#666666" text-anchor="end">150</text>
+<line x1="64" x2="696" y1="160.0" y2="160.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="56" y="164.0" font-size="11" fill="#666666" text-anchor="end">200</text>
+<line x1="64" x2="696" y1="104.0" y2="104.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="56" y="108.0" font-size="11" fill="#666666" text-anchor="end">250</text>
+<text transform="translate(16,244.0) rotate(-90)" font-size="11.5" fill="#666666" text-anchor="middle">M items / s</text>
+<text x="143.0" y="402" font-size="11" fill="#666666" text-anchor="middle">64</text>
+<text x="301.0" y="402" font-size="11" fill="#666666" text-anchor="middle">256</text>
+<text x="459.0" y="402" font-size="11" fill="#666666" text-anchor="middle">1024</text>
+<text x="617.0" y="402" font-size="11" fill="#666666" text-anchor="middle">4096</text>
+<text x="380.0" y="426" font-size="11.5" fill="#666666" text-anchor="middle">capacity (elements)</text>
+<rect x="64" y="72" width="10" height="10" rx="2" fill="#257de0"/>
+<text x="78" y="81" font-size="11" fill="#191919">baseline (no padding, seq_cst)</text>
+<rect x="273.0" y="72" width="10" height="10" rx="2" fill="#f47230"/>
+<text x="287.0" y="81" font-size="11" fill="#191919">padded 128</text>
+<rect x="364.0" y="72" width="10" height="10" rx="2" fill="#00b894"/>
+<text x="378.0" y="81" font-size="11" fill="#191919">padded 64 (overlaps padded 128)</text>
+<rect x="64" y="90" width="10" height="10" rx="2" fill="#f2a600"/>
+<text x="78" y="99" font-size="11" fill="#191919">padded 128 + acq/rel</text>
+<rect x="214.0" y="90" width="10" height="10" rx="2" fill="#ee7fac"/>
+<text x="228.0" y="99" font-size="11" fill="#191919">cached indices 128 + acq/rel</text>
+<polygon points="143.0,351.7 301.0,347.9 459.0,327.7 617.0,298.1 617.0,308.1 459.0,334.7 301.0,350.3 143.0,356.3" fill="#257de0" opacity="0.18"/>
+<polyline points="143.0,354.8 301.0,349.1 459.0,328.7 617.0,301.6" fill="none" stroke="#257de0" stroke-width="2"/>
+<circle cx="143.0" cy="354.8" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>baseline (no padding, seq_cst), capacity 64: median 26.1 M/s, range 24.7–28.9</title></circle>
+<circle cx="301.0" cy="349.1" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>baseline (no padding, seq_cst), capacity 256: median 31.1 M/s, range 30.1–32.3</title></circle>
+<circle cx="459.0" cy="328.7" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>baseline (no padding, seq_cst), capacity 1024: median 49.4 M/s, range 44.0–50.2</title></circle>
+<circle cx="617.0" cy="301.6" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>baseline (no padding, seq_cst), capacity 4096: median 73.6 M/s, range 67.8–76.7</title></circle>
+<polygon points="143.0,363.4 301.0,363.3 459.0,363.1 617.0,363.0 617.0,363.1 459.0,363.3 301.0,363.6 143.0,364.0" fill="#f47230" opacity="0.18"/>
+<polyline points="143.0,363.5 301.0,363.4 459.0,363.2 617.0,363.1" fill="none" stroke="#f47230" stroke-width="2"/>
+<circle cx="143.0" cy="363.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>padded 128, capacity 64: median 18.3 M/s, range 17.9–18.4</title></circle>
+<circle cx="301.0" cy="363.4" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>padded 128, capacity 256: median 18.3 M/s, range 18.2–18.5</title></circle>
+<circle cx="459.0" cy="363.2" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>padded 128, capacity 1024: median 18.6 M/s, range 18.5–18.7</title></circle>
+<circle cx="617.0" cy="363.1" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>padded 128, capacity 4096: median 18.7 M/s, range 18.6–18.8</title></circle>
+<polygon points="143.0,362.7 301.0,363.4 459.0,363.6 617.0,363.1 617.0,363.6 459.0,364.9 301.0,364.4 143.0,363.1" fill="#00b894" opacity="0.18"/>
+<polyline points="143.0,362.9 301.0,363.5 459.0,363.7 617.0,363.5" fill="none" stroke="#00b894" stroke-width="2"/>
+<circle cx="143.0" cy="362.9" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>padded 64 (overlaps padded 128), capacity 64: median 18.9 M/s, range 18.7–19.0</title></circle>
+<circle cx="301.0" cy="363.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>padded 64 (overlaps padded 128), capacity 256: median 18.3 M/s, range 17.5–18.4</title></circle>
+<circle cx="459.0" cy="363.7" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>padded 64 (overlaps padded 128), capacity 1024: median 18.2 M/s, range 17.1–18.2</title></circle>
+<circle cx="617.0" cy="363.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>padded 64 (overlaps padded 128), capacity 4096: median 18.3 M/s, range 18.3–18.7</title></circle>
+<polygon points="143.0,355.4 301.0,353.5 459.0,353.3 617.0,353.8 617.0,355.1 459.0,354.4 301.0,354.8 143.0,356.5" fill="#f2a600" opacity="0.18"/>
+<polyline points="143.0,355.6 301.0,354.3 459.0,353.5 617.0,354.2" fill="none" stroke="#f2a600" stroke-width="2"/>
+<circle cx="143.0" cy="355.6" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>padded 128 + acq/rel, capacity 64: median 25.3 M/s, range 24.5–25.5</title></circle>
+<circle cx="301.0" cy="354.3" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>padded 128 + acq/rel, capacity 256: median 26.6 M/s, range 26.1–27.2</title></circle>
+<circle cx="459.0" cy="353.5" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>padded 128 + acq/rel, capacity 1024: median 27.2 M/s, range 26.4–27.4</title></circle>
+<circle cx="617.0" cy="354.2" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>padded 128 + acq/rel, capacity 4096: median 26.6 M/s, range 25.8–27.0</title></circle>
+<polygon points="143.0,123.8 301.0,116.0 459.0,113.8 617.0,297.0 617.0,307.3 459.0,120.8 301.0,120.2 143.0,129.1" fill="#ee7fac" opacity="0.18"/>
+<polyline points="143.0,124.1 301.0,116.0 459.0,114.0 617.0,305.3" fill="none" stroke="#ee7fac" stroke-width="2"/>
+<circle cx="143.0" cy="124.1" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"><title>cached indices 128 + acq/rel, capacity 64: median 232.1 M/s, range 227.6–232.3</title></circle>
+<circle cx="301.0" cy="116.0" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"><title>cached indices 128 + acq/rel, capacity 256: median 239.2 M/s, range 235.5–239.3</title></circle>
+<circle cx="459.0" cy="114.0" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"><title>cached indices 128 + acq/rel, capacity 1024: median 241.1 M/s, range 235.0–241.2</title></circle>
+<circle cx="617.0" cy="305.3" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"><title>cached indices 128 + acq/rel, capacity 4096: median 70.3 M/s, range 68.5–77.7</title></circle>
+</svg>

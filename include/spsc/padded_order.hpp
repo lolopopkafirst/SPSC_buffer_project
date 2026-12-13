@@ -2,15 +2,13 @@
 #include <cstddef>
 #include <atomic>
 #include <vector>
-#include <iostream>
-#include <new>
 
 template <typename T>
 class Padded_Order_Queue{
     private:
         std::vector<T> data;
-        alignas(128) std::atomic<std::size_t> push_point{0}; // push thread (producer) toadd alignas of cache line // 
-        alignas(128) std::atomic<std::size_t> pop_point{0}; //  pop thread (consumer), allignas -> false sharing
+        alignas(128) std::atomic<std::size_t> push_point{0}; // written by producer, read by consumer
+        alignas(128) std::atomic<std::size_t> pop_point{0};  // written by consumer, read by producer
 
 
     public:

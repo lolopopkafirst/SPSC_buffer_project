@@ -25,6 +25,19 @@ target_compile_options(spsc_bench PRIVATE -Wall -Wextra -Wpedantic)
 add_executable(spsc_simple tests/simple.cpp)
 target_link_libraries(spsc_simple PRIVATE spsc_buffer)
 
+# Two-thread stress test (sequence numbers: loss, duplication, reordering) for all variants.
+add_executable(spsc_stress tests/stress.cpp)
+target_link_libraries(spsc_stress PRIVATE spsc_buffer)
+target_compile_options(spsc_stress PRIVATE -Wall -Wextra -Wpedantic)
+
+# Same test under ThreadSanitizer: reports data races (e.g. missing acquire/release).
+# Fewer items: TSan slows execution down by roughly 5-15x.
+add_executable(spsc_stress_tsan tests/stress.cpp)
+target_link_libraries(spsc_stress_tsan PRIVATE spsc_buffer)
+target_compile_definitions(spsc_stress_tsan PRIVATE STRESS_ITEMS=200000)
+target_compile_options(spsc_stress_tsan PRIVATE -Wall -Wextra -Wpedantic -fsanitize=thread -g -O1)
+target_link_options(spsc_stress_tsan PRIVATE -fsanitize=thread)
+
 # Fixed-work executables for Instruments CPU Counters (no arguments needed).
 # Each entry is <target suffix>:<queue class>.
 foreach(entry baseline:BaselineQueue padded:PaddedQueue padded_64:Padded_64_Queue

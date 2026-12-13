@@ -231,3 +231,49 @@ Layout in the probe: padded_64 object at address % 128 = 64 → `push_point` and
 - Store misses appear only in padded_64 (0.46/item): the two threads write into the two 64-byte
   halves of one 128-byte line. Not explained yet.
 - Single recording per variant: repeat 2–3x before using in the report.
+
+---
+
+## 2026-12-13 — Final run for the intermediate presentation (commit 2e38bbc)
+
+`scripts/bench.sh final-presentation 5` (now with `--benchmark_enable_random_interleaving`),
+CSV: `csv/20261213-125423_final-presentation_run*.csv`, plot: `plots/throughput_vs_capacity.{svg,png}`
+(`scripts/plot_throughput.py`). Runs 1–4 on battery, run 5 on AC power (charger plugged in mid-run).
+Note: a first attempt hung: commit aad8af9 had the full-check in `PaddedQueue::try_push`
+commented out → producer overwrote unread slots, consumer lost ~25% of items and spun forever.
+Fixed in 2e38bbc. The benchmark does not verify data yet (TODO: checksum + SkipWithError).
+
+Throughput, M items/s: median of 5 run-medians (min–max across runs).
+
+| Variant | 64 | 256 | 1024 | 4096 |
+|---|---|---|---|---|
+| baseline (no padding, seq_cst) | 26.1 (25–29) | 31.1 (30–32) | 49.4 (44–50) | 73.6 (68–77) |
+| padded 128 (seq_cst) | 18.3 (18–18) | 18.3 (18–18) | 18.6 (19–19) | 18.7 (19–19) |
+| padded 64 (seq_cst) | 18.9 (19–19) | 18.3 (18–18) | 18.2 (17–18) | 18.3 (18–19) |
+| padded 128 + acq/rel | 25.3 (25–26) | 26.6 (26–27) | 27.2 (26–27) | 26.6 (26–27) |
+| cached 128 + acq/rel | 232 (228–232) | 239 (236–239) | 241 (235–241) | 70.3 (68–78) |
+
+Single-thread push+pop (ns): baseline 2.90–2.93, padded 2.90–2.92, cached 2.48–2.52.
+
+Run-to-run spread is now small (most variants within ±3%), unlike earlier runs without random
+interleaving.
+
+Findings:
+- **Padding alone hurts**: padded (18 M, flat) < baseline (26–74 M). Consistent with the counter
+  result (2026-12-10): without cached indices both indices are truly shared, padding puts them on
+  two contended lines.
+- **padded 64 = padded 128 in this benchmark** (in `cache_probe` padded_64 was 2.5x faster). The
+  queue lives on the stack at a fixed address; here it apparently lands at address % 128 = 0, so
+  push_point and pop_point are on separate 128-byte lines as with alignas(128). Layout with
+  alignas(64) depends on the object address: not verified for this binary.
+- **acq/rel vs seq_cst on padded 128: +40–45%** (18 → 25–27 M), stable across all runs. This
+  corrects the earlier single-run observation (padded_order slower), which was order bias.
+  Mechanism (hypothesis): seq_cst load = `ldar` waits for the preceding `stlr` to complete, acquire
+  load = `ldapr` does not; misses stay, stall time drops. To check with counters
+  (`spsc_counters_padded_order`): expect similar L1D misses/item, fewer cycles/item.
+- **Cached indices: ~9–13x padded, ~5–9x baseline** at capacities 64–1024 (232–241 M).
+- **Cached drops to ~70 M at 4096**, while baseline grows with capacity. Not explained.
+  Candidates: data ring (16 KB + vector) no longer staying hot / prefetch behaviour when producer
+  and consumer are far apart in the ring, or more cache refreshes. Next: Instruments counters at
+  capacity 1024 vs 4096 for cached.
+- Single-thread: cached (relaxed own-index loads, acquire only on refresh) 2.5 ns vs 2.9 ns.

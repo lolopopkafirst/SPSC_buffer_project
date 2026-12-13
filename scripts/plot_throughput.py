@@ -19,7 +19,7 @@ prefix, out = sys.argv[1], sys.argv[2]
 SERIES = [
     ("BaselineQueue", "baseline (no padding, seq_cst)", "#257de0"),
     ("PaddedQueue", "padded 128", "#f47230"),
-    ("Padded_64_Queue", "padded 64", "#00b894"),
+    ("Padded_64_Queue", "padded 64 (overlaps padded 128)", "#00b894"),
     ("Padded_Order_Queue", "padded 128 + acq/rel", "#f2a600"),
     ("CachedQueue", "cached indices 128 + acq/rel", "#ee7fac"),
 ]
@@ -37,7 +37,7 @@ for path in runs:
 
 caps = sorted({c for _, c in data})
 W, H = 720, 440
-L, R, T, B = 64, 24, 70, 56
+L, R, T, B = 64, 24, 104, 56
 ymax = max(max(v) for v in data.values())
 step = 50 if ymax > 150 else 20
 ytop = (int(ymax // step) + 1) * step
@@ -49,9 +49,10 @@ svg = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W
        f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
        f'<text x="{L}" y="24" font-size="16" font-weight="600" fill="#191919">'
        f'SPSC throughput vs capacity (2 threads, int payload)</text>',
-       f'<text x="{L}" y="42" font-size="11.5" fill="#666666">Line: median of {len(runs)} runs '
-       f'(each run = median of 10 reps, random interleaving). Band: min–max across runs. '
-       f'Apple M4 Pro, macOS, no pinning.</text>']
+       f'<text x="{L}" y="42" font-size="11.5" fill="#666666">Line: median of {len(runs)} process runs '
+       f'(each = median of 10 reps, random interleaving). Band: min–max across runs.</text>',
+       f'<text x="{L}" y="57" font-size="11.5" fill="#666666">Apple M4 Pro, macOS 15, AppleClang 17 -O3, '
+       f'no thread pinning.</text>']
 for v in range(0, ytop + 1, step):
     svg.append(f'<line x1="{L}" x2="{W - R}" y1="{y(v):.1f}" y2="{y(v):.1f}" stroke="#e6e6e6" stroke-width="1"/>')
     svg.append(f'<text x="{L - 8}" y="{y(v) + 4:.1f}" font-size="11" fill="#666666" text-anchor="end">{v}</text>')
@@ -63,13 +64,16 @@ svg.append(f'<text x="{(L + W - R) / 2}" y="{H - 14}" font-size="11.5" fill="#66
            f'capacity (elements)</text>')
 
 # Legend in one row above the plot.
-lx = L
+lx, ly = L, 72
 for q, label, color in SERIES:
     if not any(k[0] == q for k in data):
         continue
-    svg.append(f'<rect x="{lx}" y="52" width="10" height="10" rx="2" fill="{color}"/>')
-    svg.append(f'<text x="{lx + 14}" y="61" font-size="11" fill="#191919">{label}</text>')
-    lx += 14 + 6.2 * len(label) + 16
+    w = 14 + 5.9 * len(label) + 18
+    if lx + w > W - R:
+        lx, ly = L, ly + 18
+    svg.append(f'<rect x="{lx}" y="{ly}" width="10" height="10" rx="2" fill="{color}"/>')
+    svg.append(f'<text x="{lx + 14}" y="{ly + 9}" font-size="11" fill="#191919">{label}</text>')
+    lx += w
 
 for q, label, color in SERIES:
     pts = [(i, data[(q, c)]) for i, c in enumerate(caps) if (q, c) in data]
